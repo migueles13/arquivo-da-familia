@@ -20,7 +20,7 @@ button{font:500 16px/1 "Alegreya Sans","Segoe UI",sans-serif;background:#2c2f33;
 <div class="l"><label><input type="checkbox" id="v"> Mostrar</label><button id="b">Entrar</button></div><output id="o" role="status"></output>
 <noscript><p>Para abrir o arquivo é preciso ter o JavaScript ligado.</p></noscript></form>
 <script>(()=>{'use strict';
-const V='4f233049bd2c',$=i=>document.getElementById(i),S=window.crypto&&crypto.subtle,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const V='1bb16f035555',$=i=>document.getElementById(i),S=window.crypto&&crypto.subtle,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const vai=async(u,o)=>{for(let i=0;;i++)try{const r=await fetch(u,o);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>1)throw new Error('rede');await new Promise(r=>setTimeout(r,600*(i+1)))}};
 const abre=(k,b)=>S.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));
 const cofre=vai('cofre.bin?v='+V);cofre.catch(()=>{});
@@ -38,9 +38,9 @@ $('f').onsubmit=async e=>{e.preventDefault();const w=$('p').value.normalize('NFK
 function monta(k,d){window.IMAGEM=d.imagens;
  window.FICHEIRO=async n=>{const b=await abre(k,await vai('f/'+d.mapas[n]));return n.endsWith('.json')?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b};
  const feito=new Map,url=n=>{if(!feito.has(n)){const p=vai('f/'+d.imagens[n][2]).then(b=>abre(k,b)).then(b=>URL.createObjectURL(new Blob([b],{type:/\.png$/i.test(n)?'image/png':'image/jpeg'})));p.catch(()=>feito.delete(n));feito.set(n,p);
-   const g=[...feito.keys()].filter(x=>!x.startsWith('t_'));if(g.length>60){const v=feito.get(g[0]);feito.delete(g[0]);v.then(URL.revokeObjectURL,()=>{})}}return feito.get(n)};
- const poe=im=>{const n=im.dataset.i;if(!n)return;im.removeAttribute('data-i');im._p=url(n).then(u=>{im.src=u;return im.decode()}).catch(()=>{})};
- let io;const ve=r=>r.querySelectorAll?.('img[data-i]').forEach(im=>im.loading==='lazy'?io.observe(im):poe(im));
+   const g=[...feito.keys()].filter(x=>!/^(t_|face-)/.test(x));if(g.length>60){const v=feito.get(g[0]);feito.delete(g[0]);v.then(URL.revokeObjectURL,()=>{})}}return feito.get(n)};
+ const poe=im=>{const n=im.dataset.i;if(!n)return;im.removeAttribute('data-i');if(im instanceof SVGElement)return url(n).then(u=>im.setAttribute('href',u)).catch(()=>{});im._p=url(n).then(u=>{im.src=u;return im.decode()}).catch(()=>{})};
+ let io;const ve=r=>r.querySelectorAll?.('[data-i]').forEach(im=>im.loading==='lazy'?io.observe(im):poe(im));
  new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(ve))).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('allimages',e=>document.querySelectorAll('#view img').forEach(im=>{io.unobserve(im);poe(im);e.detail.push(im._p)}));
  $('porta').remove();const s=document.createElement('style');s.textContent=d.css;document.head.append(s);document.title=d.titulo;document.body.innerHTML=d.corpo;
