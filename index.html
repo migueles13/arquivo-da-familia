@@ -20,7 +20,7 @@ button{font:500 16px/1 "Alegreya Sans","Segoe UI",sans-serif;background:#2c2f33;
 <div class="l"><label><input type="checkbox" id="v"> Mostrar</label><button id="b">Entrar</button></div><output id="o" role="status"></output>
 <noscript><p>Para abrir o arquivo é preciso ter o JavaScript ligado.</p></noscript></form>
 <script>(()=>{'use strict';
-const V='6f3a1aacfd3b',$=i=>document.getElementById(i),S=window.crypto&&crypto.subtle,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const V='3ec9302c9c9e',$=i=>document.getElementById(i),S=window.crypto&&crypto.subtle,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const vai=async(u,o)=>{for(let i=0;;i++)try{const r=await fetch(u,o);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>1)throw new Error('rede');await new Promise(r=>setTimeout(r,600*(i+1)))}};
 const abre=(k,b)=>S.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));
 /* an old copy kept by the browser: fetch the new page once and open that one */
